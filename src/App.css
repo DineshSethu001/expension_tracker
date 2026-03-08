@@ -1,0 +1,566 @@
+.app {
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) 1fr;
+  min-height: 100vh;
+  gap: 1.5rem;
+  padding: 1.5rem;
+}
+
+.sidebar {
+  background: rgba(245, 240, 225, 0.85);
+  border: 1px solid rgba(120, 110, 85, 0.35);
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 18px 30px rgba(23, 21, 16, 0.08);
+}
+
+.sidebar h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.category-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.category-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 12px;
+  background: rgba(174, 150, 110, 0.12);
+  border: 1px solid rgba(114, 95, 62, 0.25);
+  font-weight: 500;
+}
+
+.category-total {
+  color: rgba(57, 49, 38, 0.7);
+  font-variant-numeric: tabular-nums;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.hero {
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: rgba(222, 217, 200, 0.75);
+  border: 1px solid rgba(160, 140, 110, 0.4);
+  text-align: left;
+  box-shadow: 0 18px 28px rgba(34, 34, 28, 0.06);
+}
+
+.page-links {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.page-link {
+  padding: 0.55rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  font-weight: 600;
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.page-link:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.hero p {
+  margin: 0.5rem 0 0;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.panel {
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 245, 0.85);
+  border: 1px solid rgba(160, 140, 110, 0.35);
+  box-shadow: 0 14px 22px rgba(30, 28, 23, 0.08);
+}
+
+.panel h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+.form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.form label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 500;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.form input,
+.form select {
+  padding: 0.65rem 0.8rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(0, 0, 0, 0.55);
+  color: inherit;
+}
+
+.form input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+
+button {
+  border-radius: 12px;
+  border: 1px solid rgba(78, 113, 68, 0.45);
+  padding: 0.8rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  background: rgba(85, 123, 72, 0.25);
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 25px rgba(35, 30, 22, 0.25);
+  background: rgba(85, 123, 72, 0.35);
+}
+
+button.secondary {
+  background: rgba(178, 160, 125, 0.3);
+  border-color: rgba(123, 103, 75, 0.4);
+}
+
+.expense-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.expense-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 0.9rem;
+  border-radius: 14px;
+  border: 1px solid rgba(123, 103, 75, 0.25);
+  background: rgba(245, 240, 225, 0.8);
+}
+
+.expense-category {
+  font-weight: 600;
+}
+
+.expense-desc {
+  color: rgba(57, 49, 38, 0.75);
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.expense-amount {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  min-width: 7ch;
+  text-align: right;
+}
+
+.empty-state {
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+.add-category {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 1rem;
+}
+
+.add-category h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+}
+
+.category-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.category-form input {
+  flex: 1;
+}
+
+.date-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.date-row > label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.total {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 220px;
+}
+
+.total-amount {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.export-controls {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.export-controls button {
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+}
+
+/* Budget & chart */
+.top-panels {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 1.5rem;
+}
+
+.budget-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.budget-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.budget-row label {
+  flex: 1;
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 500;
+}
+
+.budget-row input {
+  width: 100%;
+}
+
+.budget-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+}
+
+.budget-item {
+  background: rgba(227, 220, 195, 0.7);
+  padding: 0.8rem;
+  border-radius: 14px;
+  border: 1px solid rgba(140, 120, 90, 0.35);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.budget-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(140, 120, 90, 0.25);
+  overflow: hidden;
+}
+
+.budget-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, rgba(85, 123, 72, 0.9), rgba(155, 122, 70, 0.9));
+  border-radius: 999px;
+}
+
+.chart-panel {
+  position: relative;
+}
+
+.chart-row {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.piechart {
+  border-radius: 18px;
+  background: rgba(230, 225, 210, 0.7);
+  padding: 1rem;
+  box-shadow: 0 12px 20px rgba(30, 28, 22, 0.12);
+}
+
+.piechart-empty {
+  padding: 1rem;
+  color: rgba(55, 47, 35, 0.75);
+}
+
+.chart-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 260px;
+}
+
+.chart-legend-item {
+  display: grid;
+  grid-template-columns: 16px 1fr auto;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.legend-color {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.legend-label {
+  font-weight: 600;
+}
+
+.legend-value {
+  color: rgba(57, 49, 38, 0.7);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Form helpers */
+.subcat-row {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-end;
+}
+
+.subcat-add {
+  display: flex;
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.subcat-add input {
+  flex: 1;
+}
+
+.subcat-add button {
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+}
+
+.expense-category {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.expense-sub {
+  color: rgba(57, 49, 38, 0.55);
+  font-size: 0.9rem;
+  margin-left: 0.5rem;
+}
+
+.icon {
+  width: 1rem;
+  height: 1rem;
+  opacity: 0.75;
+}
+
+.pagination {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.pagination-status {
+  font-weight: 600;
+}
+
+.pagination button {
+  padding: 0.5rem;
+  border-radius: 10px;
+}
+
+.page-link.active {
+  background: rgba(97, 110, 78, 0.25);
+  border-color: rgba(97, 110, 78, 0.45);
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+.calendar-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.calendar-header {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.35rem;
+}
+
+.calendar-cell {
+  padding: 0.65rem;
+  border-radius: 10px;
+  border: 1px solid rgba(123, 103, 75, 0.25);
+  min-height: 70px;
+  background: rgba(247, 242, 229, 0.8);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.calendar-cell--header {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  color: rgba(75, 63, 52, 0.75);
+}
+
+.calendar-cell--empty {
+  background: transparent;
+  border: none;
+}
+
+.calendar-cell--day {
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.calendar-cell--day:hover {
+  transform: translateY(-1px);
+  border-color: rgba(97, 110, 78, 0.35);
+}
+
+.calendar-cell--day.selected {
+  background: rgba(97, 110, 78, 0.18);
+  border-color: rgba(97, 110, 78, 0.45);
+}
+
+.calendar-day-number {
+  font-weight: 600;
+}
+
+.calendar-day-total {
+  font-size: 0.85rem;
+  color: rgba(75, 63, 52, 0.75);
+}
+
+.calendar-details {
+  padding: 1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.yearly-panel .yearly-header {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.yearly-chart {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.8rem;
+}
+
+.yearly-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.yearly-bar__track {
+  width: 100%;
+  height: 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.yearly-bar__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.8);
+}
+
+.yearly-bar__label {
+  font-weight: 600;
+}
+
+.yearly-summary {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  font-size: 1.1rem;
+}
